@@ -12,14 +12,116 @@ A lightweight Chrome extension that improves streaming website navigation by res
 
 ## Installation
 
+### From Source
+
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/yourname/voiranime-autoplay-extension.git
+   cd voiranime-autoplay-extension
    ```
-2. Open Chrome.
-3. Navigate to `chrome://extensions`.
-4. Enable **Developer mode**.
-5. Click **Load unpacked** and select the extension folder.
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Build the extension:
+
+   ```bash
+   npm run build
+   ```
+
+4. Open Chrome.
+5. Navigate to: [`chrome://extensions`](chrome://extensions)
+6. Enable **Developer mode**.
+7. Click **Load unpacked** and select the project root directory.
+
+---
+
+## Build
+
+This project uses ES Modules and bundles content scripts using esbuild.
+
+### Development Build
+
+```bash
+npm run build
+```
+
+This generates the bundled files used by Chrome:
+
+```text
+dist/
+├── content.js
+└── popup.js
+```
+
+### Rebuild After Changes
+
+Whenever source files are modified, rebuild the extension:
+
+```bash
+npm run build
+```
+
+Then reload the extension from:
+
+```text
+chrome://extensions
+```
+
+by clicking the **Reload** button.
+
+### Build Architecture
+
+Source files are located in:
+
+```text
+src/
+├── content/
+├── popup/
+├── storage/
+└── utils/
+```
+
+The build process bundles ES Module imports into browser-compatible scripts placed in:
+
+```text
+dist/
+```
+
+Chrome loads the bundled files rather than the original source modules.
+
+---
+
+## Development
+
+### Debug Extension Behavior
+
+Content script logs are available in the target website's DevTools console:
+
+```text
+[AutoNextPlayer] Video detected
+[AutoNextPlayer] Preferred player restored
+[AutoNextPlayer] Next episode triggered
+```
+
+Popup logs can be viewed by inspecting the extension popup from:
+
+```text
+chrome://extensions
+```
+
+### Development Workflow
+
+1. Modify source files in `src/`.
+2. Run: `npm run build`
+3. Reload the extension in Chrome.
+4. Refresh the target streaming page.
+5. Verify behavior using DevTools.
+
 
 ## Project Structure
 

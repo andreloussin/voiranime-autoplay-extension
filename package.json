@@ -1,0 +1,25 @@
+{
+  "name": "voiranime-autoplay-extension",
+  "version": "1.0.0",
+  "description": "A lightweight Chrome extension that improves streaming website navigation by restoring the user's preferred video player and automatically advancing to the next episode.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild src/content/main.js --bundle --outfile=dist/content.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andreloussin/voiranime-autoplay-extension.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/andreloussin/voiranime-autoplay-extension/issues"
+  },
+  "homepage": "https://github.com/andreloussin/voiranime-autoplay-extension#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}
