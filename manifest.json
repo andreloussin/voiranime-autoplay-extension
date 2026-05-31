@@ -4,8 +4,12 @@
   "description": "Restore preferred video players and auto-navigate to the next episode on streaming websites.",
   "version": "1.0.0",
 
-  "permissions": ["storage"],
+  "permissions": ["storage", "tabs"],
   "host_permissions": ["*://*/*"],
+
+  "background": {
+    "service_worker": "dist/background.js"
+  },
 
   "icons": {
     "16": "assets/icons/icon16.png",

@@ -71,6 +71,12 @@ async function initializePage() {
 
     playerManager.initialize();
     autoplayManager.initialize();
+    
+    // Notify background script that extension is active
+    chrome.runtime.sendMessage({ type: 'EXTENSION_ACTIVE' }).catch(() => {
+      // Background script might not be ready yet, ignore
+    });
+    
     debug('Initialized for', window.location.hostname);
   } catch (error) {
     console.error('[AutoNextPlayer] Initialization failed', error);
