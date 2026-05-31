@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "VoirAnime Autoplay Extension",
+  "description": "Restore preferred video players and auto-navigate to the next episode on streaming websites.",
+  "version": "1.0.0",
+
+  "permissions": ["storage"],
+  "host_permissions": ["*://*/*"],
+
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "VoirAnime Autoplay",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/main.js"],
+      "type": "module",
+      "all_frames": true
+    }
+  ]
+}

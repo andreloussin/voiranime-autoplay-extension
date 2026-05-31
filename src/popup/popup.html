@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoirAnime Autoplay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <h1>VoirAnime Autoplay</h1>
+      <div class="setting-row">
+        <label class="toggle-label" for="autoNextEpisode">
+          <span>Auto Next Episode</span>
+          <div class="toggle-control">
+            <input type="checkbox" id="autoNextEpisode" />
+            <span class="switch"></span>
+          </div>
+        </label>
+      </div>
+      <div class="setting-row">
+        <label class="toggle-label" for="restorePreferredPlayer">
+          <span>Restore Preferred Player</span>
+          <div class="toggle-control">
+            <input type="checkbox" id="restorePreferredPlayer" />
+            <span class="switch"></span>
+          </div>
+        </label>
+      </div>
+      <p class="description">Settings are saved automatically.</p>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
